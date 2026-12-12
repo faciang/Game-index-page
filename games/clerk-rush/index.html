@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>書記官無雙｜地院服務台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#100f0d">
+<style>
+*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;background:#0b0c0c;overflow:hidden;color:white;font-family:system-ui,sans-serif}
+body{display:grid;place-items:center}main{position:relative;width:min(100vw,226dvh);height:100dvh;overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:pointer;outline:none}
+nav{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;gap:6px}
+button{display:flex;align-items:center;justify-content:center;width:clamp(32px,4vw,43px);height:clamp(32px,4vw,43px);border:1px solid #ffffff50;border-radius:50%;color:white;background:#10151780;cursor:pointer;box-shadow:0 1px 4px #0003}
+button:is(:focus-visible,:hover){background:#161a1be0;border-color:#ffda83}svg{width:78%;height:78%;fill:currentColor;overflow:visible}
+#loading{position:absolute;inset:0;background:#0f1514;display:grid;place-content:center;text-align:center;font-weight:600;letter-spacing:.15em;font-size:18px}
+progress{margin:20px auto;accent-color:#f3c557;height:6px;width:180px}
+@media (orientation:portrait){nav{left:8px;gap:4px;top:max(10px,env(safe-area-inset-top))}button{width:30px;height:30px}}
+
+[hidden],main.showing:not(.stopped) nav{display:none!important}
+main.showing:not(.stopped),main.showing:not(.stopped) canvas{cursor:none}
+#demo,.choices button{height:clamp(42px,6dvh,54px);width:auto;padding:0 1.25em;gap:.65em;font:700 clamp(15px,1.8dvh,19px) system-ui,sans-serif;letter-spacing:.05em;border-radius:7px;background:#121416e6;border-color:#f6d995bd;color:#ffdf9e}
+#demo{position:absolute;right:max(3vw,env(safe-area-inset-right));bottom:max(5dvh,env(safe-area-inset-bottom))}
+#demo svg{width:1.35em;height:1.35em}
+#demo:hover,.choices button:hover{background:#43331e;border-color:#fff2c0}
+@media(orientation:portrait){#demo{bottom:14dvh;right:50%;transform:translateX(50%);white-space:nowrap}}
+#stop{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(14px,4dvh,32px);background:#070909bc}
+#stop h2{margin:0;color:#ffdb88;font-size:clamp(24px,4.3dvh,44px)}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.choices #resume{background:#ffe5a7;color:#181617}
+@media (max-width:540px){.choices{flex-direction:column;width:60%}}
+nav{z-index:1}#loading{z-index:3}
+</style>
+</head>
+<body>
+<main>
+<canvas tabindex="0" aria-label="書記官無雙。點擊開始，按住連擊，左右滑動閃避。鍵盤用 J 攻擊，A D 移動，空白鍵閃避，K 發動大絕，P 暫停。"></canvas>
+<nav>
+<button id="pause" aria-label="暫停與操作說明" title="暫停與操作說明 (P)"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<button id="sound" aria-label="切換音效" title="音效 (M)"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path id="wave" d="M15 8q4 4 0 8M18 5q7 7 0 14" stroke="white" stroke-width="2" fill="none"/></svg></button>
+<button id="full" aria-label="切換全螢幕" title="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="white" stroke-width="2.5"/></svg></button>
+</nav>
+<button id="demo" title="自動展示 (B)" hidden><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9 8l7 4-7 4z"/></svg>自動展示</button>
+<section id="stop" hidden aria-label="展示控制">
+<h2>展示已暫停</h2>
+<div class="choices"><button id="resume">繼續展示</button><button id="again">從頭展示</button><button id="leave">退出展示</button></div>
+</section>
+<div id="loading">地院聯合服務中心<progress max="6" value="0"></progress></div>
+</main>
+<script src="game.js"></script>
+</body></html>
