@@ -67,7 +67,7 @@ function switchMode(m){
  $('desk').hidden=true;document.body.classList.remove('working')
 }
 function title(){
- switchMode('title');demo=false;point(null);$('stage').textContent='第一次開民事庭';$('resume').hidden=!saved()
+ switchMode('title');demo=false;point(null);$('stage').textContent='【開庭模擬遊戲】第一次開民事庭';$('resume').hidden=!saved()
 }
 function start(auto=false,save=null){
  warm();switchMode('play');demo=demoVisit=auto;autoLabel()
