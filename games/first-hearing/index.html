@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第一次開民事庭｜三十萬，是借款還是投資？</title>
+<meta name="theme-color" content="#191411">
+<link rel="preload" href="photo/room.webp" as="image"><link rel="preload" href="photo/cast.webp" as="image">
+<link rel="stylesheet" href="main.css?v=8">
+</head>
+<body data-mode="title">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v17M7 21h10M3 7l9-2 9 2M5 7l-4 8a5 5 0 0 0 8 0L5 7m14 0-4 8a5 5 0 0 0 8 0l-4-8M1 15h8m6 0h8"/></symbol>
+<symbol id="case" viewBox="0 0 24 24"><path d="M3 19V5h7l2 2h9v12zM3 10h18"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<main id="main">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="shade"></div><div id="cut"></div>
+<header><div id="brand"><svg><use href="#scale"/></svg><span id="stage">第一次開民事庭</span></div>
+<nav>
+<button id="auto" class="gameonly"></button>
+<button id="files" class="gameonly"><svg><use href="#case"/></svg>卷證</button>
+<button id="audio" aria-label="關閉音效" title="音效"><svg><use href="#sound"/></svg></button>
+<button id="full" aria-label="切換全螢幕" title="全螢幕"><svg><use href="#expand"/></svg></button>
+<button id="menu" class="gameonly" title="對話紀錄與選單" aria-label="對話紀錄與選單"><svg><use href="#list"/></svg></button>
+</nav></header>
+<button id="turn" hidden><canvas width="390" height="285" id="reaction"></canvas><span id="look"></span></button>
+<div id="angles" role="group" aria-label="切換視角與筆記" hidden><button id="viewDefendant">被告席</button><button id="viewJudge">法官席</button><button id="viewAll">全庭</button><button id="notes">筆記</button></div>
+<section id="desk" hidden aria-label="我的案卷"></section>
+<section id="cover">
+<div class="kicker"><i></i>民事簡易庭　／　返還借款</div>
+<h1>三十萬，<br><em>借款還是投資</em><span>？</span></h1>
+<p>你是原告。朋友收了錢，卻說你早就答應入股。<br>找出證據，親自出庭，拆開你的判決書。</p>
+<div class="buttons"><button id="start" class="gold">到庭報到</button><button id="demo" class="plain"><svg><use href="#play"/></svg>自動展示</button></div>
+<button id="resume" hidden>繼續上次庭訊</button>
+</section>
+<footer>四種結局　 ·　 虛構教學案例</footer>
+<div id="meter"></div>
+<section id="hud" aria-live="polite">
+<div class="speaker"><span id="who"></span><i></i><button id="shown" hidden></button></div>
+<p id="words"></p>
+<div id="options"></div></section>
+<div id="result" hidden></div>
+<div id="loader">準備開庭中</div>
+</main>
+<dialog id="panel"><div id="paper"></div></dialog>
+<script src="case.js?v=8"></script><script src="scene.js?v=8"></script><script src="tasks.js?v=8"></script><script src="game.js?v=8"></script>
+</body></html>
